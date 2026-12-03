@@ -4,8 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Help &amp; FAQ — MoneyBoss Business | Kyzenz</title>
-  <meta name="description" content="Help and FAQ for MoneyBoss Business, coming soon from Kyzenz." />
-  <meta name="robots" content="noindex" />
+  <meta name="description" content="Help and frequently asked questions for MoneyBoss Business." />
+
+  <meta property="og:title" content="Help &amp; FAQ — MoneyBoss Business" />
+  <meta property="og:description" content="Help and frequently asked questions for MoneyBoss Business by Kyzenz." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kyzenz.com/moneybossbusiness/help/" />
+  <link rel="canonical" href="https://kyzenz.com/moneybossbusiness/help/" />
+  <meta property="og:image" content="https://kyzenz.com/moneybossbusiness/Images/mbb_icon.png" />
 
   <link rel="icon" type="image/png" href="../../kz-icon.png" />
   <link rel="apple-touch-icon" href="../../kz-icon.png" />
@@ -18,90 +24,540 @@
     gtag('js', new Date());
     gtag('config', 'G-DRWL74TMQK');
   </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --dark:   #0a0a0a;
-      --teal:   #2dd4bf;
-      --muted:  #94a3b8;
-      --subtle: #475569;
-      --font:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --dark:       #0a0a0a;
+      --surface:    #111111;
+      --border:     rgba(255,255,255,0.08);
+      --text:       #ffffff;
+      --text-muted: #94a3b8;
+      --text-subtle:#475569;
+      --accent:     #0d9488;
+      --teal:       #2dd4bf;
+      --font:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius:     14px;
+      --max-width:  1100px;
     }
 
+    html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
       background: var(--dark);
       background-image: radial-gradient(ellipse at 50% 0%, rgba(13,148,136,0.22) 0%, transparent 55%);
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      color: var(--text);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration: none; }
 
-    .container { padding: 0 24px; }
-
-    img.icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      margin-bottom: 24px;
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    h1 {
-      font-size: clamp(24px, 4vw, 34px);
+    /* ── Nav ── */
+    nav {
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+      z-index: 100;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      transition: color 0.2s;
+    }
+    .nav-back::before { content: '← '; }
+    .nav-back:hover   { color: var(--text); }
+    .nav-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      padding: 72px 0 48px;
+    }
+    .page-eyebrow {
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: -0.5px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--teal);
       margin-bottom: 12px;
     }
-
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--teal);
-      background: rgba(13,148,136,0.12);
-      border: 1px solid rgba(45,212,191,0.25);
-      border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 20px;
-      letter-spacing: 0.3px;
+    .page-header h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 12px;
     }
-
-    p {
+    .page-header p {
       font-size: 16px;
-      color: var(--muted);
-      margin-bottom: 36px;
+      color: var(--text-muted);
+      max-width: 420px;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 10px 24px;
+    /* ── Search ── */
+    .search-box { position: relative; margin-bottom: 32px; }
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 16px 12px 44px;
+      font-family: var(--font);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input::placeholder { color: var(--text-subtle); }
+    .search-box input:focus { border-color: var(--teal); }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+    .no-results {
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 24px 0 8px;
+    }
+    .no-results.visible { display: block; }
+
+    /* ── FAQ ── */
+    .faq-wrap { padding: 0 0 80px; }
+
+    .faq-section { margin-bottom: 40px; }
+    .faq-section-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+    }
+    details:last-child { border-bottom: none; }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    details[open] summary::after {
+      transform: rotate(45deg);
+    }
+    details[open] summary { color: var(--teal); }
+
+    .faq-answer {
+      padding: 0 0 20px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+    .faq-answer p + p { margin-top: 10px; }
+    .faq-answer a {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ── Contact strip ── */
+    .contact-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 80px;
+    }
+    .contact-strip-text h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .contact-strip-text p  { font-size: 14px; color: var(--text-muted); }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 14px;
       font-weight: 600;
       color: var(--teal);
       background: rgba(13,148,136,0.12);
-      border: 1px solid rgba(45,212,191,0.25);
-      border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.2s;
+      border: 1px solid rgba(45,212,191,0.2);
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: opacity 0.2s;
+      white-space: nowrap;
     }
-    .btn:hover { background: rgba(13,148,136,0.22); }
+    .contact-btn:hover { opacity: 0.8; }
+    .contact-btn .material-symbols-outlined { font-size: 18px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 13px; color: var(--text-subtle); }
+    .footer-link { font-size: 13px; color: var(--text-subtle); transition: color 0.2s; }
+    .footer-link:hover { color: var(--text); }
+
+    @media (max-width: 560px) {
+      .page-header    { padding: 52px 0 36px; }
+      .contact-strip  { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <img class="icon" src="../../kz-icon.png" alt="Kyzenz" />
-    <div class="badge">Coming Soon</div>
-    <h1>Help &amp; FAQ</h1>
-    <p>MoneyBoss Business help content is coming soon. Check back later.</p>
-    <a class="btn" href="../">Back to MoneyBoss Business</a>
+
+  <!-- ── Nav ── -->
+  <nav id="main-nav">
+    <div class="container">
+      <a class="nav-back" href="../">MoneyBoss Business</a>
+      <span class="nav-title">Help &amp; FAQ</span>
+    </div>
+  </nav>
+
+  <!-- ── Page header ── -->
+  <div class="page-header">
+    <div class="container">
+      <p class="page-eyebrow">Help &amp; FAQ</p>
+      <h1>How can we help?</h1>
+      <p>Answers to the most common questions about MoneyBoss Business.</p>
+    </div>
   </div>
+
+  <!-- ── FAQ ── -->
+  <div class="faq-wrap">
+    <div class="container">
+
+      <div class="search-box">
+        <span class="material-symbols-outlined search-icon">search</span>
+        <input type="text" id="faq-search" placeholder="Search help topics" autocomplete="off" />
+      </div>
+      <p class="no-results" id="faq-no-results">No results found</p>
+
+      <!-- Getting Started -->
+      <div class="faq-section">
+        <div class="faq-section-title">Getting Started</div>
+        <details>
+          <summary>How do I set up the app?</summary>
+          <div class="faq-answer"><p>On first launch, enter your name, pick your language and currency, and set a 4-digit PIN. That's it — no sign-up or account is required to use the app.</p></div>
+        </details>
+        <details>
+          <summary>How do I add my first business?</summary>
+          <div class="faq-answer"><p>Tap the business card at the top of Home, Add, or Credit, then "+ Add Business" and give it a name. That's the only field — no address or business type needed.</p></div>
+        </details>
+        <details>
+          <summary>How do I change my name?</summary>
+          <div class="faq-answer"><p>Go to Profile → Name and edit it there.</p></div>
+        </details>
+        <details>
+          <summary>How do I change the app language or currency?</summary>
+          <div class="faq-answer"><p>Go to Profile → Language or Profile → Currency and pick from the list.</p></div>
+        </details>
+        <details>
+          <summary>How do I enable biometrics?</summary>
+          <div class="faq-answer"><p>Go to Profile and turn on Biometrics. You'll still be asked for your PIN occasionally — biometrics is a shortcut, not a replacement for it.</p></div>
+        </details>
+        <details>
+          <summary>How do I set a daily reminder?</summary>
+          <div class="faq-answer"><p>Go to Profile → Reminder and pick a time. You'll get a daily nudge to log today's income and expenses.</p></div>
+        </details>
+        <details>
+          <summary>How do I switch between light and dark theme?</summary>
+          <div class="faq-answer"><p>Go to Profile → Theme and choose System, Light, or Dark.</p></div>
+        </details>
+      </div>
+
+      <!-- Businesses -->
+      <div class="faq-section">
+        <div class="faq-section-title">Businesses</div>
+        <details>
+          <summary>How many businesses can I add?</summary>
+          <div class="faq-answer"><p>As many as you like — adding businesses is free, with no limit, Free or Pro.</p></div>
+        </details>
+        <details>
+          <summary>How do I switch between businesses?</summary>
+          <div class="faq-answer"><p>Tap the business card at the top of Home, Add, or Credit. Switching there updates the active business everywhere else in the app too.</p></div>
+        </details>
+        <details>
+          <summary>How do I rename a business?</summary>
+          <div class="faq-answer"><p>Tap the business card's chevron to open the switcher sheet, then rename any business inline from the list.</p></div>
+        </details>
+        <details>
+          <summary>What's the difference between hiding and deleting a business?</summary>
+          <div class="faq-answer"><p>Hiding (from the business switcher sheet) removes it from your active list but keeps every record — restore it anytime from Profile → Data → Archived Businesses. Deleting (Profile → Data → Delete Businesses, PIN-protected) permanently removes the business and everything logged against it — Income, Expense, Capital, Credit, Contacts — and can't be undone.</p></div>
+        </details>
+      </div>
+
+      <!-- Logging -->
+      <div class="faq-section">
+        <div class="faq-section-title">Logging</div>
+        <details>
+          <summary>What can I log for a business?</summary>
+          <div class="faq-answer"><p>Income, Expense, and Capital — each has its own tab under Add, scoped to whichever business is active.</p></div>
+        </details>
+        <details>
+          <summary>What's the difference between an Expense and Capital?</summary>
+          <div class="faq-answer"><p>Expense is your day-to-day running cost — rent, electricity, labour, inventory. Capital is a one-time purchase that lasts years — equipment, a vehicle, land or a building. Keeping them separate is what keeps your profit numbers honest.</p></div>
+        </details>
+        <details>
+          <summary>What categories are available?</summary>
+          <div class="faq-answer"><p>Income: Sales, Service charges, Commission, Rental Income, Other. Expense: Rent, Electricity, Labour, Inventory/Goods, Other. Capital: Advance/Deposit, Land/Building, Equipment/Machinery, Vehicle, Other.</p></div>
+        </details>
+        <details>
+          <summary>How do I edit or delete a log entry?</summary>
+          <div class="faq-answer"><p>Tap it in that tab's Recent list — it loads back into the form, with a delete option there too.</p></div>
+        </details>
+        <details>
+          <summary>Does logging require an internet connection?</summary>
+          <div class="faq-answer"><p>No. Every log — Income, Expense, Capital, Credit — is saved on your device and works fully offline.</p></div>
+        </details>
+      </div>
+
+      <!-- Credit -->
+      <div class="faq-section">
+        <div class="faq-section-title">Credit</div>
+        <details>
+          <summary>What is Credit tracking?</summary>
+          <div class="faq-answer"><p>Turn on the Credit toggle on an Income or Expense entry to track money owed to you (You Owe Me) or money you owe someone else (I Owe You), linked to a contact. It stays outstanding until you Settle it.</p></div>
+        </details>
+        <details>
+          <summary>Does a Credit entry count toward my Income or Expense totals?</summary>
+          <div class="faq-answer"><p>Not until it's Settled. An outstanding credit entry only appears on the Credit screen — it's excluded from Add's Recent list and from your Income/Expense totals until you settle it.</p></div>
+        </details>
+        <details>
+          <summary>How do I settle a credit entry?</summary>
+          <div class="faq-answer"><p>Tap it on the Credit screen's You Owe Me or I Owe You tab, confirm the date and account, and it moves to Settled — counting toward your totals for whichever month the settle date falls in.</p></div>
+        </details>
+        <details>
+          <summary>Can I partially settle a credit entry?</summary>
+          <div class="faq-answer"><p>Not yet — settlement is all-or-nothing in this version.</p></div>
+        </details>
+        <details>
+          <summary>How do I manage contacts?</summary>
+          <div class="faq-answer"><p>From the contact picker when logging a credit entry — rename or delete a contact with no credit history, or Hide one that has history (reversible from Profile → Archived Contacts). Contacts are scoped to the active business.</p></div>
+        </details>
+      </div>
+
+      <!-- Dashboard -->
+      <div class="faq-section">
+        <div class="faq-section-title">Dashboard</div>
+        <details>
+          <summary>What do the Home cards show?</summary>
+          <div class="faq-answer"><p>Total Business shows your lifetime profit/loss and an Income/Expense/Capital breakdown. {Month} Business shows the same for the current month. History shows your net profit/loss for each of the trailing 12 months.</p></div>
+        </details>
+        <details>
+          <summary>Why is Capital excluded from the current-month figures?</summary>
+          <div class="faq-answer"><p>Capital purchases are one-time and long-lasting, so including them in a single month's profit would distort it. They're only counted in your lifetime totals.</p></div>
+        </details>
+        <details>
+          <summary>Why do my figures change when I add an old log entry?</summary>
+          <div class="faq-answer"><p>Every figure is calculated fresh from your logs, not stored as a running total — adding or editing any past entry updates every number that depends on it right away.</p></div>
+        </details>
+      </div>
+
+      <!-- Reports & PDF Export -->
+      <div class="faq-section">
+        <div class="faq-section-title">Reports &amp; PDF Export</div>
+        <details>
+          <summary>What's in Reports?</summary>
+          <div class="faq-answer"><p>Your full history, filterable by date range, with PDF export whenever you need one.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to pay to use Reports?</summary>
+          <div class="faq-answer"><p>No — watch one short ad when you open Reports, and everything inside is free to use until you leave the screen. Pro users skip the ad entirely.</p></div>
+        </details>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="faq-section">
+        <div class="faq-section-title">Backup &amp; Restore</div>
+        <details>
+          <summary>How do I back up my data locally?</summary>
+          <div class="faq-answer"><p>Go to Profile → Local Backup → Back Up. Choose where to save the file — your PIN protects it, since it's encrypted.</p></div>
+        </details>
+        <details>
+          <summary>What is Google Cloud Backup?</summary>
+          <div class="faq-answer"><p>An automatic backup to your own Google Drive, free for everyone — no Pro or ads required.</p></div>
+        </details>
+        <details>
+          <summary>How do I move to a new phone?</summary>
+          <div class="faq-answer"><p>Sign in with the same Google account on the new device and restore from Profile → Google Backup, or restore from a local backup file if you made one.</p></div>
+        </details>
+        <details>
+          <summary>Does restoring a backup also restore my PIN?</summary>
+          <div class="faq-answer"><p>Yes — restoring any backup, local or Google, brings back the PIN that was active when that backup was made, along with all your businesses and data.</p></div>
+        </details>
+      </div>
+
+      <!-- Security -->
+      <div class="faq-section">
+        <div class="faq-section-title">Security</div>
+        <details>
+          <summary>How do I change my PIN?</summary>
+          <div class="faq-answer"><p>Go to Profile → Change PIN, enter your current PIN, then set and confirm a new one.</p></div>
+        </details>
+        <details>
+          <summary>What happens if I enter the wrong PIN too many times?</summary>
+          <div class="faq-answer"><p>The app locks temporarily with a countdown. Wait it out, then try again.</p></div>
+        </details>
+        <details>
+          <summary>What if I forget my PIN entirely?</summary>
+          <div class="faq-answer"><p>If you've taken a backup before, restoring it brings your old PIN back along with your data. If you haven't, your PIN can't be recovered — you'll need to delete your local data and start fresh.</p></div>
+        </details>
+      </div>
+
+      <!-- Pro & Membership -->
+      <div class="faq-section">
+        <div class="faq-section-title">Pro &amp; Membership</div>
+        <details>
+          <summary>What does Pro actually unlock?</summary>
+          <div class="faq-answer"><p>No ads — Reports &amp; PDF and Custom Categories/Accounts unlock permanently, no ad-watch needed. Everything else — unlimited businesses, unlimited logging, Credit tracking, the Dashboard, Google Drive backup — is free for everyone regardless of Pro.</p></div>
+        </details>
+        <details>
+          <summary>Is Pro a subscription?</summary>
+          <div class="faq-answer"><p>No — Pro is a one-time lifetime purchase. Pay once, keep it forever, no recurring billing.</p></div>
+        </details>
+        <details>
+          <summary>How do I restore my Pro purchase on a new device?</summary>
+          <div class="faq-answer"><p>Go to Profile → Membership → Restore Purchase. It's verified against the Play Store/App Store account signed into that device.</p></div>
+        </details>
+      </div>
+
+      <!-- Account & Data -->
+      <div class="faq-section">
+        <div class="faq-section-title">Account &amp; Data</div>
+        <details>
+          <summary>Is an internet connection required to use the app?</summary>
+          <div class="faq-answer"><p>No — logging, Credit tracking, the Dashboard, Reports (once unlocked), and local Backup/Restore all work fully offline. Google Backup and ads need a connection.</p></div>
+        </details>
+        <details>
+          <summary>Is my data private?</summary>
+          <div class="faq-answer"><p>Your business records stay on your device and are never sent anywhere, except your own optional Google Drive backup.</p></div>
+        </details>
+        <details>
+          <summary>What happens if I delete my account?</summary>
+          <div class="faq-answer"><p>Go to Profile → Delete Account (PIN-protected). This permanently wipes every local record across every business and resets the app to first launch. It doesn't touch your Google Drive backups. For deleting just one business instead, use Profile → Delete Businesses.</p></div>
+        </details>
+      </div>
+
+      <!-- Contact strip -->
+      <div class="contact-strip">
+        <div class="contact-strip-text">
+          <h3>Still have a question?</h3>
+          <p>We're happy to help. Send us a message and we'll get back to you.</p>
+        </div>
+        <a class="contact-btn" href="mailto:hello@kyzenz.com">
+          <span class="material-symbols-outlined">mail</span>
+          hello@kyzenz.com
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <span class="footer-copy">© 2026 Kyzenz · All rights reserved · <a class="footer-link" href="../">MoneyBoss Business</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    const searchInput = document.getElementById('faq-search');
+    const noResults = document.getElementById('faq-no-results');
+    const sections = document.querySelectorAll('.faq-section');
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let anyVisible = false;
+
+      sections.forEach((section) => {
+        let sectionHasMatch = false;
+        section.querySelectorAll('details').forEach((item) => {
+          const matches = query === '' || item.textContent.toLowerCase().includes(query);
+          item.style.display = matches ? '' : 'none';
+          item.open = matches && query !== '';
+          if (matches) sectionHasMatch = true;
+        });
+        section.style.display = sectionHasMatch ? '' : 'none';
+        if (sectionHasMatch) anyVisible = true;
+      });
+
+      noResults.classList.toggle('visible', !anyVisible);
+    });
+  </script>
+
 </body>
 </html>

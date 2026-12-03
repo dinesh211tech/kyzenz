@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MoneyBoss Business — Coming Soon | Kyzenz</title>
-  <meta name="description" content="MoneyBoss Business is coming soon from Kyzenz." />
-  <meta name="robots" content="noindex" />
+
+  <title>MoneyBoss Business — Income, Expense &amp; Credit Tracker | Kyzenz</title>
+  <meta name="description" content="MoneyBoss Business is a private, offline income/expense/capital/credit tracker for self-employed and small business owners. No login, no subscription, free forever." />
+
+  <meta property="og:title" content="MoneyBoss Business — Income, Expense &amp; Credit Tracker" />
+  <meta property="og:description" content="Cut losses, grow profit. Track Income, Expense, Capital and Credit for every business you run — private and fully offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kyzenz.com/moneybossbusiness/" />
+  <link rel="canonical" href="https://kyzenz.com/moneybossbusiness/" />
+  <meta property="og:image" content="https://kyzenz.com/moneybossbusiness/Images/mbb_icon.png" />
 
   <link rel="icon" type="image/png" href="../kz-icon.png" />
   <link rel="apple-touch-icon" href="../kz-icon.png" />
@@ -18,90 +25,776 @@
     gtag('js', new Date());
     gtag('config', 'G-DRWL74TMQK');
   </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet" />
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --dark:   #0a0a0a;
-      --teal:   #2dd4bf;
-      --muted:  #94a3b8;
-      --subtle: #475569;
-      --font:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --dark:        #0a0a0a;
+      --surface:     #111111;
+      --surface2:    #181818;
+      --border:      rgba(255,255,255,0.08);
+      --text:        #ffffff;
+      --text-muted:  #94a3b8;
+      --text-subtle: #475569;
+      --accent:      #0d9488;
+      --teal:        #2dd4bf;
+      --success:     #4ade80;
+      --font:        'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius:      14px;
+      --max-width:   1100px;
+      --nav-height:  52px;
     }
 
+    html { scroll-behavior: smooth; }
     body {
       font-family: var(--font);
       background: var(--dark);
       background-image: radial-gradient(ellipse at 50% 0%, rgba(13,148,136,0.22) 0%, transparent 55%);
-      color: #ffffff;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      color: var(--text);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration: none; }
 
-    .container { padding: 0 24px; }
-
-    img.icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
-      margin-bottom: 24px;
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
-    h1 {
-      font-size: clamp(24px, 4vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 12px;
+    /* ── Scroll offset for sticky nav ── */
+    section[id] {
+      scroll-margin-top: calc(var(--nav-height) + 16px);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--teal);
-      background: rgba(13,148,136,0.12);
-      border: 1px solid rgba(45,212,191,0.25);
-      border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 20px;
-      letter-spacing: 0.3px;
+    /* ── Nav ── */
+    nav {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+      z-index: 100;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+    }
+    .nav-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-back::before { content: '←'; font-size: 14px; }
+    .nav-back img { height: 24px; width: 24px; border-radius: 6px; display: block; }
+    .nav-back:hover   { color: var(--text); }
+    .nav-tabs { display: flex; gap: 2px; }
+    .nav-tab {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      user-select: none;
+      white-space: nowrap;
+      background: none;
+      border: none;
+    }
+    .nav-tab:hover  { background: rgba(255,255,255,0.06); color: var(--text); }
+    .nav-tab.active { background: rgba(13,148,136,0.15); color: var(--teal); }
+
+    /* ── Overview / Hero ── */
+    #overview {
+      padding: 72px 0 80px;
+    }
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-left { display: flex; flex-direction: column; gap: 0; }
+
+    /* App name row */
+    .hero-app-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .app-icon {
+      width: 56px; height: 56px; min-width: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    .hero-app-name { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .hero-app-by   { font-size: 13px; color: var(--text-subtle); margin-top: 1px; }
+
+    /* Headline */
+    .hero-h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.06;
+      margin-bottom: 18px;
+    }
+    .hero-tagline {
+      font-size: 17px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
     }
 
-    p {
-      font-size: 16px;
-      color: var(--muted);
+    /* Feature pills */
+    .hero-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 36px;
     }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+    .hero-pill .pill-icon { font-size: 14px; }
 
-    .btn {
-      display: inline-block;
-      padding: 10px 24px;
+    /* Coming soon badge (replaces store badges until launch) */
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .coming-soon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 14px;
       font-weight: 600;
       color: var(--teal);
       background: rgba(13,148,136,0.12);
       border: 1px solid rgba(45,212,191,0.25);
+      padding: 12px 20px;
       border-radius: 10px;
-      text-decoration: none;
-      transition: background 0.2s;
     }
-    .btn:hover { background: rgba(13,148,136,0.22); }
+
+    /* Right mockup */
+    .hero-mockup {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-mockup::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 100px;
+      background: radial-gradient(ellipse at center bottom, rgba(13,148,136,0.6) 0%, transparent 70%);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+    .hero-mockup::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 290px;
+      height: 100px;
+      background: linear-gradient(to bottom, transparent 0%, #0a0a0a 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Phone frame */
+    .phone-frame {
+      width: 280px;
+      background: #000;
+      border: 5px solid #3a3a3c;
+      border-bottom: none;
+      border-radius: 40px 40px 0 0;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.08),
+        0 40px 100px rgba(0,0,0,0.8),
+        0 0 60px rgba(13,148,136,0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+    .phone-status-bar {
+      height: 30px;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .phone-pill {
+      width: 10px; height: 10px;
+      background: #1c1c1e;
+      border-radius: 50%;
+      border: 1px solid #3a3a3c;
+    }
+    .phone-screen {
+      height: 380px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Screenshot placeholder (real screenshots land later) */
+    .screen-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface2);
+      color: var(--text-subtle);
+      text-align: center;
+      padding: 24px;
+    }
+    .screen-placeholder .material-symbols-outlined { font-size: 32px; }
+    .screen-placeholder span.label { font-size: 13px; font-weight: 500; }
+
+    /* ── Section shared ── */
+    .section-header { padding: 64px 0 32px; }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(24px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 480px;
+    }
+
+    /* ── Features ── */
+    #features { padding-bottom: 0; }
+
+    .features-sticky-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 50vh;
+    }
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+      opacity: 0.3;
+      transition: opacity 0.4s;
+      cursor: pointer;
+    }
+    .feature-item:first-child { border-top: none; }
+    .feature-item.active { opacity: 1; }
+    .feature-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+    .feature-badge.free {
+      background: rgba(74,222,128,0.12);
+      color: var(--success);
+      border: 1px solid rgba(74,222,128,0.2);
+    }
+    .feature-badge.pro {
+      background: rgba(13,148,136,0.12);
+      color: var(--teal);
+      border: 1px solid rgba(45,212,191,0.2);
+    }
+    .feature-item h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    .feature-item p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Right sticky panel */
+    .features-image-pane {
+      position: sticky;
+      top: calc(var(--nav-height) + 40px);
+      display: flex;
+      justify-content: center;
+      padding-bottom: 80px;
+    }
+    .features-mockup {
+      width: 260px;
+      height: 460px;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+
+    /* ── Comparison table ── */
+    .compare-wrap {
+      margin-top: 144px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      background: var(--surface);
+      border: 1px solid rgba(45,212,191,0.2);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .compare-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .compare-header h3 { font-size: 17px; font-weight: 700; }
+    .compare-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: rgba(13,148,136,0.15);
+      color: var(--teal);
+      border: 1px solid rgba(45,212,191,0.25);
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .compare-table thead tr th {
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-table thead tr th:first-child { padding-left: 28px; text-align: left; }
+    .compare-table thead tr th:not(:first-child) { text-align: center; width: 90px; }
+    .compare-table tbody tr td {
+      padding: 13px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+    .compare-table tbody tr td:first-child { padding-left: 28px; color: var(--text); }
+    .compare-table tbody tr td:not(:first-child) { text-align: center; }
+    .cell-check     { color: var(--teal); font-size: 17px; }
+    .cell-text      { font-size: 13px; color: var(--text-subtle); }
+
+    /* ── About ── */
+    #about { padding: 0 0 80px; }
+    .about-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+    .about-body p {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-body p:last-of-type { margin-bottom: 0; }
+    .about-signature {
+      font-size: 13px;
+      color: var(--text-subtle);
+      margin-top: 20px;
+      font-style: italic;
+    }
+    .about-contact {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--teal);
+      transition: opacity 0.2s;
+    }
+    .contact-link:hover { opacity: 0.75; }
+    .contact-link .material-symbols-outlined { font-size: 18px; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+    }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 13px; color: var(--text-subtle); }
+    .footer-link { font-size: 13px; color: var(--text-subtle); transition: color 0.2s; }
+    .footer-link:hover { color: var(--text); }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .hero-layout      { grid-template-columns: 1fr; gap: 40px; }
+      .hero-mockup      { justify-content: center; }
+      .phone-frame      { width: 240px; }
+      .phone-screen     { height: 360px; }
+    }
+    @media (max-width: 860px) {
+      .features-sticky-layout  { grid-template-columns: 1fr; gap: 0; }
+      .features-image-pane     { display: none; }
+      .feature-item            { opacity: 1; }
+      .features-list           { padding-bottom: 0; }
+      .compare-wrap            { margin-top: 96px; }
+      #about                   { padding-bottom: 20vh; }
+    }
+    @media (max-width: 600px) {
+      #overview       { padding: 48px 0 48px; }
+      .hero-h1        { font-size: 34px; }
+      .app-icon       { width: 48px; height: 48px; min-width: 48px; }
+      .about-body     { padding: 24px; }
+      .section-header { padding: 48px 0 24px; }
+      .compare-table thead tr th:first-child,
+      .compare-table tbody tr td:first-child { padding-left: 20px; }
+      .compare-header { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <img class="icon" src="../kz-icon.png" alt="Kyzenz" />
-    <div class="badge">Coming Soon</div>
-    <h1>MoneyBoss Business</h1>
-    <p>We're putting the finishing touches on this page. Check back soon.</p>
-    <a class="btn" href="/">Back to Kyzenz</a>
-  </div>
+
+  <!-- ── Nav ── -->
+  <nav id="main-nav">
+    <div class="container">
+      <a class="nav-back" href="/"><img src="../kz-icon.png" alt="Kyzenz" />Kyzenz</a>
+      <div class="nav-tabs">
+        <button class="nav-tab" data-section="overview">Overview</button>
+        <button class="nav-tab" data-section="features">Features</button>
+        <button class="nav-tab" data-section="about">About</button>
+        <a      class="nav-tab" href="help/">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Overview ── -->
+  <section id="overview">
+    <div class="container">
+      <div class="hero-layout">
+
+        <!-- Left: text -->
+        <div class="hero-left">
+          <div class="hero-app-row">
+            <img class="app-icon" src="Images/mbb_icon.png" alt="MoneyBoss Business icon" />
+            <div>
+              <div class="hero-app-name">MoneyBoss Business</div>
+              <div class="hero-app-by">by Kyzenz</div>
+            </div>
+          </div>
+
+          <h1 class="hero-h1">Cut losses,<br>Grow profit.</h1>
+          <p class="hero-tagline">Track Income, Expense, Capital and Credit for every business you run.<br>Simple, private, and fully offline — no login, no subscription required.</p>
+
+          <div class="hero-pills">
+            <span class="hero-pill"><span class="pill-icon">🔒</span> Private</span>
+            <span class="hero-pill"><span class="pill-icon">🛡</span> Secure</span>
+            <span class="hero-pill"><span class="pill-icon">✓</span> Free</span>
+          </div>
+
+          <div class="hero-actions">
+            <span class="coming-soon-badge">🚀 Coming soon on Android &amp; iOS</span>
+          </div>
+        </div>
+
+        <!-- Right: phone mockup (real screenshots land once ready) -->
+        <div class="hero-mockup">
+          <div class="phone-frame">
+            <div class="phone-status-bar"><div class="phone-pill"></div></div>
+            <div class="phone-screen">
+              <div class="screen-placeholder">
+                <span class="material-symbols-outlined">photo_camera</span>
+                <span class="label">Screenshots coming soon</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Features</p>
+        <h2 class="section-title">Profit or loss.<br>Always in view.</h2>
+        <p class="section-subtitle">Designed to be private first, offline first, and free by default — no account, no clutter.</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="features-sticky-layout">
+
+        <!-- Left: scrollable feature list -->
+        <div class="features-list">
+
+          <div class="feature-item active">
+            <span class="feature-badge free">Free</span>
+            <h3>Why MoneyBoss Business?</h3>
+            <p>Running a shop, offering a service, or freelancing on the side? MoneyBoss Business is built for people who don't have time for GST invoices or mandatory sign-ups — just a simple way to see if you're actually making money. No account, no login, ever. Free forever, by design.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge free">Free</span>
+            <h3>Income, Expense &amp; Capital</h3>
+            <p>Log Income (Sales, Service charges, Commission, Rental Income), Expense (Rent, Electricity, Labour, Inventory), and Capital (Equipment, Vehicle, Land/Building) — one-time purchases kept separate from day-to-day running costs, so your profit numbers stay honest.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge free">Free</span>
+            <h3>Multiple Businesses</h3>
+            <p>Run more than one business? Add as many as you like and switch between them with one tap — Home, Add, and Credit all instantly scope to whichever one you're on. No limit, Free or Pro.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge free">Free</span>
+            <h3>Credit Tracking</h3>
+            <p>Money owed to you, or money you owe — tracked separately per contact until it's Settled. Nothing counts toward your Income or Expense totals until you mark it paid, so your numbers always reflect money actually in hand.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge free">Free</span>
+            <h3>Dashboard</h3>
+            <p>See your lifetime and current-month profit at a glance — margin gauges, an Income/Expense/Capital breakdown, and a 12-month history chart. Every figure recalculates instantly the moment you edit a past entry.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge free">Free</span>
+            <h3>Private, Offline &amp; Secure</h3>
+            <p>Everything lives on your device — PIN and biometric lock included. No internet connection needed for logging, dashboards, or credit tracking. Nothing about your business is ever uploaded unless you choose to back it up.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge free">Free</span>
+            <h3>Google Drive Backup</h3>
+            <p>Automatic backup to your own Google Drive — completely free, no Pro or ads required. Switch phones and restore everything, PIN included, in a couple of taps.</p>
+          </div>
+
+          <div class="feature-item">
+            <span class="feature-badge pro">Pro</span>
+            <h3>Reports &amp; PDF Export</h3>
+            <p>Filter your full history by date range and export a clean PDF whenever you need one — for a loan application, an accountant, or your own records. Unlock free with a short ad, or skip the ad entirely with Pro.</p>
+          </div>
+
+        </div>
+
+        <!-- Right: sticky placeholder panel -->
+        <div class="features-image-pane">
+          <div class="features-mockup">
+            <div class="screen-placeholder">
+              <span class="material-symbols-outlined">photo_camera</span>
+              <span class="label">Screenshots coming soon</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="container">
+      <div class="compare-wrap">
+        <div class="compare-header">
+          <h3>FREE vs PRO</h3>
+          <span class="compare-pill">One-time $11.99 · no subscription</span>
+        </div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free</th>
+              <th>Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Unlimited Businesses</td>                  <td class="cell-check">✓</td><td class="cell-check">✓</td></tr>
+            <tr><td>Income / Expense / Capital Logging</td>    <td class="cell-check">✓</td><td class="cell-check">✓</td></tr>
+            <tr><td>Credit Tracking</td>                       <td class="cell-check">✓</td><td class="cell-check">✓</td></tr>
+            <tr><td>Dashboard</td>                              <td class="cell-check">✓</td><td class="cell-check">✓</td></tr>
+            <tr><td>PIN &amp; Biometric Lock</td>               <td class="cell-check">✓</td><td class="cell-check">✓</td></tr>
+            <tr><td>Auto Google Backup</td>                     <td class="cell-check">✓</td><td class="cell-check">✓</td></tr>
+            <tr><td>Reports &amp; PDF Export</td>               <td class="cell-text">Ad</td><td class="cell-check">✓</td></tr>
+            <tr><td>Custom Categories &amp; Accounts</td>       <td class="cell-text">Ad</td><td class="cell-check">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ── About ── -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">About</p>
+        <h2 class="section-title">Built for people who<br>run things, not spreadsheets.</h2>
+      </div>
+      <div class="about-body">
+        <p>Kyzenz builds simple, private apps for everyday life. We believe your data belongs to you — only you.</p>
+        <p>MoneyBoss Business is built for shop owners, tailors, painters, photographers, freelancers, and anyone running a business without a formal accounting system. No mandatory sign-up, no GST invoicing, no cloud lock-in — just Income, Expense, and Credit, tracked simply and kept entirely on your device.</p>
+        <p>Have a question, feedback, or just want to say hello? We'd love to hear from you.</p>
+        <p class="about-signature">— Dinesh</p>
+        <div class="about-contact">
+          <a class="contact-link" href="mailto:hello@kyzenz.com">
+            <span class="material-symbols-outlined">mail</span>
+            hello@kyzenz.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <span class="footer-copy">© 2026 Kyzenz · All rights reserved · <a class="footer-link" href="privacy/">Privacy Policy</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Active nav tab via scroll position
+    const tabs = document.querySelectorAll('.nav-tab[data-section]');
+    const sectionIds = ['overview', 'features', 'about'];
+
+    function updateActiveTab() {
+      const scrollY = window.scrollY + 80;
+      let current = sectionIds[0];
+      sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollY) current = id;
+      });
+      tabs.forEach(t => t.classList.remove('active'));
+      const active = document.querySelector(`.nav-tab[data-section="${current}"]`);
+      if (active) active.classList.add('active');
+    }
+
+    window.addEventListener('scroll', updateActiveTab);
+    updateActiveTab();
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const el = document.getElementById(tab.dataset.section);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY - 60;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Feature list highlight on scroll (no screenshot to swap yet)
+    const featureItems = document.querySelectorAll('#features .feature-item');
+
+    if (featureItems.length) {
+      const itemObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          featureItems.forEach(i => i.classList.remove('active'));
+          entry.target.classList.add('active');
+        });
+      }, { threshold: 0, rootMargin: '-25% 0px -65% 0px' });
+
+      featureItems.forEach(item => itemObserver.observe(item));
+
+      featureItems.forEach(item => {
+        item.addEventListener('click', () => {
+          featureItems.forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+        });
+      });
+    }
+  </script>
+
 </body>
 </html>

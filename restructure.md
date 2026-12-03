@@ -1,6 +1,6 @@
 # Restructure: extensionless URLs
 
-**Status: sections 1-6 done (apps confirmed wired, store listings/RevenueCat still pending). Sections 7-8 remain — Search Console and post-deploy verification.**
+**Status: pushed to main (commit 3ce1324) — live on kyzenz.com. Sections 1-6 done except store listings. Sections 7-8 remain — Search Console and post-deploy verification.**
 
 Goal: move every page from `name.html` to `name/index.html` so URLs drop the
 `.html` extension (e.g. `moneybosshome/mbh.html` → `moneybosshome/` ,
@@ -31,13 +31,15 @@ moneybossdrive/
   help.html                                  → redirect stub → /moneybossdrive/help/
 
 moneybossbusiness/
-  index.html                                (new — "Coming Soon" dummy, noindex)
-  help/index.html                           (new — "Coming Soon" dummy, noindex)
+  index.html                                (new — real landing page, built from PRD content;
+                                              screenshots are placeholder boxes until real ones exist)
+  help/index.html                           (new — real FAQ, built from PRD content)
   privacy/index.html                        (was privacy.html)
   privacy.html                               → redirect stub → /moneybossbusiness/privacy/
-  # index.html and help/index.html are placeholders until the real
-  # MoneyBoss Business landing/help pages are built — kept out of
-  # sitemap.xml and tagged noindex until then
+  # index.html and help/index.html are indexable, real content now — not
+  # yet in sitemap.xml / not yet submitted to Search Console since the
+  # app itself isn't published and screenshots are still placeholders;
+  # add both once ready
 ```
 
 Relative paths get one level deeper for every page moved into a subfolder
