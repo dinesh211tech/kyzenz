@@ -6,37 +6,37 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybosshome/mbh.html</loc>
+    <loc>https://kyzenz.com/moneybosshome/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybosshome/help.html</loc>
+    <loc>https://kyzenz.com/moneybosshome/help/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybosshome/privacy.html</loc>
+    <loc>https://kyzenz.com/moneybosshome/privacy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybossdrive/mbd.html</loc>
+    <loc>https://kyzenz.com/moneybossdrive/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybossdrive/help.html</loc>
+    <loc>https://kyzenz.com/moneybossdrive/help/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybossdrive/privacy.html</loc>
+    <loc>https://kyzenz.com/moneybossdrive/privacy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kyzenz.com/moneybossbusiness/privacy.html</loc>
+    <loc>https://kyzenz.com/moneybossbusiness/privacy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>

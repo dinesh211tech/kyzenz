@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — MoneyBoss Business | Kyzenz</title>
+  <meta name="description" content="Privacy policy for MoneyBoss Business by Kyzenz." />
+
+  <meta property="og:title" content="Privacy Policy — MoneyBoss Business" />
+  <meta property="og:description" content="Privacy policy for MoneyBoss Business by Kyzenz." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kyzenz.com/moneybossbusiness/privacy/" />
+  <link rel="canonical" href="https://kyzenz.com/moneybossbusiness/privacy/" />
+  <meta property="og:image" content="https://kyzenz.com/moneybossbusiness/Images/mbb_icon.png" />
+
+  <link rel="icon" type="image/png" href="../../kz-icon.png" />
+  <link rel="apple-touch-icon" href="../../kz-icon.png" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRWL74TMQK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DRWL74TMQK');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:       #0a0a0a;
+      --surface:    #111111;
+      --border:     rgba(255,255,255,0.08);
+      --text:       #ffffff;
+      --text-muted: #94a3b8;
+      --text-body:  #94a3b8;
+      --text-subtle:#475569;
+      --accent:     #0d9488;
+      --teal:       #2dd4bf;
+      --font:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius:     14px;
+      --max-width:  1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--dark);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(13,148,136,0.22) 0%, transparent 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+      z-index: 100;
+    }
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-back {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-subtle);
+      transition: color 0.2s;
+    }
+    .nav-back::before { content: '← '; }
+    .nav-back:hover   { color: var(--text); }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+
+    /* ── Page header ── */
+    .page-header { padding: 72px 0 48px; }
+    .page-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .page-header h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .page-meta { font-size: 13px; color: var(--text-subtle); }
+
+    /* ── Policy content ── */
+    #delete-data { scroll-margin-top: 80px; }
+    .policy-wrap { padding: 0 0 80px; }
+    .policy-block { margin-bottom: 36px; }
+    .policy-block h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .policy-block p,
+    .policy-block li {
+      font-size: 15px;
+      color: var(--text-body);
+      line-height: 1.8;
+    }
+    .policy-block ul { padding-left: 20px; margin-top: 8px; }
+    .policy-block ul li { margin-bottom: 6px; }
+    .policy-block a {
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .policy-block h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 20px 0 8px;
+    }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    .policy-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+    .policy-table th, .policy-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+      color: var(--text-body);
+    }
+    .policy-table th {
+      color: var(--text);
+      font-weight: 600;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* ── Footer ── */
+    footer { border-top: 1px solid var(--border); padding: 24px 0; }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: 13px; color: var(--text-subtle); }
+    .footer-link { font-size: 13px; color: var(--text-subtle); transition: color 0.2s; }
+    .footer-link:hover { color: var(--text); }
+    .footer-sep { font-size: 13px; color: var(--border); }
+  </style>
+</head>
+<body>
+
+  <nav id="main-nav">
+    <div class="container">
+      <a class="nav-back" href="../">MoneyBoss Business</a>
+      <span class="nav-title">Privacy Policy</span>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <p class="page-eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="page-meta">MoneyBoss Business by Kyzenz &mdash; Last updated: November 2026</p>
+    </div>
+  </div>
+
+  <div class="policy-wrap">
+    <div class="container">
+
+      <div class="policy-block">
+        <h3>Overview</h3>
+        <p>MoneyBoss Business is designed to be private first and offline first. All your businesses, contacts, income, expense, capital, and credit records are stored locally on your device and are never seen, collected, or shared by Kyzenz &mdash; not even in anonymized or aggregated form. No account, sign-up, or login is required, or even possible, to use the app.</p>
+        <p>A few optional features rely on outside services you choose to turn on: Google Drive Backup, non-personalized ads to unlock select features for free, and a one-time in-app purchase for MoneyBoss Business PRO. Each is covered under &ldquo;Optional Features &amp; Third-Party Services&rdquo; below, along with exactly what each service can and can&rsquo;t see.</p>
+      </div>
+
+      <div class="policy-block">
+        <h3>Permissions We Request</h3>
+        <p>MoneyBoss Business requests the following device permissions, each limited to a single purpose:</p>
+        <ul>
+          <li><strong>Notifications</strong> &mdash; your daily reminder is scheduled locally on your device. No notification data is sent to Kyzenz servers, and notifications can be disabled anytime in the app settings.</li>
+          <li><strong>Biometric authentication</strong> &mdash; if you enable fingerprint or face login as an alternative to your PIN, authentication happens entirely on your device&rsquo;s secure hardware. Biometric data never leaves your device and is never accessible to MoneyBoss Business or Kyzenz.</li>
+        </ul>
+      </div>
+
+      <div class="policy-block">
+        <h3>Data We Collect</h3>
+        <p>We collect no personal data. MoneyBoss Business does not require an account, email address, or any personal information to function. The app includes no analytics SDKs and no crash-reporting services.</p>
+        <p>All of your data &mdash; businesses, contacts, income/expense/capital entries, credit entries, and custom categories or accounts &mdash; is stored locally on your device in a private database. It is:</p>
+        <ul>
+          <li>Never uploaded to Kyzenz servers in any form, identifiable or otherwise</li>
+          <li>Never used for analytics or advertising, and never sold to third parties</li>
+          <li>Only accessible to the MoneyBoss Business app on your device</li>
+        </ul>
+      </div>
+
+      <div class="policy-block">
+        <h3>Optional Features &amp; Third-Party Services</h3>
+        <p>The following features are entirely optional and require you to opt in. Turning one of them on is the only way any of your data ever leaves your device.</p>
+
+        <h4>Google Drive Backup</h4>
+        <p>You may choose to back up your data to Google Drive. This is entirely optional and user-initiated, and free for everyone regardless of PRO status.</p>
+        <ul>
+          <li>Backups are stored in your personal Google Drive app data folder, accessible only to MoneyBoss Business &mdash; not your regular Drive files</li>
+          <li>Kyzenz cannot access your Google Drive or backup files</li>
+          <li>You can delete your backup at any time from Google Drive settings</li>
+        </ul>
+
+        <h4>Advertising (Google AdMob)</h4>
+        <p>Free users can watch a short rewarded video ad, powered by Google AdMob, to temporarily unlock Reports &amp; PDF export or Custom Categories &amp; Accounts for one hour. These ads are <strong>non-personalized</strong> &mdash; Google does not use your browsing history, advertising ID, or a behavioural profile to choose which ad you see, and the ads never see your business data.</p>
+        <p>You can avoid ads entirely by upgrading to PRO, or simply not using the ad-unlock option. Learn more at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google&rsquo;s Partner Sites policy</a>.</p>
+
+        <h4>In-App Purchases</h4>
+        <p>MoneyBoss Business PRO is an optional one-time purchase available through Google Play and the App Store &mdash; pay once, unlocked forever, nothing to renew. Purchase transactions are handled by Google Play, the App Store, and RevenueCat. We receive only confirmation that a valid purchase has been made &mdash; no payment details or personal financial information is shared with Kyzenz.</p>
+
+        <h4>At a Glance</h4>
+        <div class="table-wrap">
+          <table class="policy-table">
+            <thead>
+              <tr><th>Party</th><th>What they receive</th><th>Kyzenz access</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kyzenz</td><td>Nothing &mdash; no servers, no accounts, no analytics</td><td>&mdash;</td></tr>
+              <tr><td>Google Drive</td><td>Your backup file &mdash; only if you turn on Backup</td><td>None &mdash; stored in your own Drive, inaccessible to Kyzenz</td></tr>
+              <tr><td>Google AdMob</td><td>Non-personalized ad request signals &mdash; only if you watch an ad</td><td>None &mdash; never sees business data</td></tr>
+              <tr><td>RevenueCat / Google Play / App Store</td><td>Purchase status only &mdash; only if you buy PRO</td><td>None &mdash; no payment details</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="policy-block">
+        <h3>Compliance &amp; Your Rights</h3>
+        <p>If you&rsquo;re located in the European Economic Area, the United Kingdom, or Switzerland, MoneyBoss Business shows a consent dialog (via Google&rsquo;s User Messaging Platform) before requesting any ad, letting you choose whether non-personalized ads can be shown. You can review or change this choice anytime from Profile &rarr; Privacy Options.</p>
+        <p>MoneyBoss Business is not directed at children under 13, and we do not knowingly collect information from children.</p>
+      </div>
+
+      <div class="policy-block">
+        <h3>Data Deletion</h3>
+        <p id="delete-data">You can delete your local data at any time from Profile &rarr; Delete Account, which permanently removes every business, contact, income/expense/capital record, credit entry, and custom category or account from the device. This cannot be undone.</p>
+        <p>If you&rsquo;ve enabled Google Drive Backup, your backup file remains in your Google Drive until you delete it separately from there. Because Kyzenz has no servers and no account system, there is no remote copy of your data for us to delete on our end &mdash; deleting locally (and your Drive backup, if any) removes it everywhere it exists.</p>
+      </div>
+
+      <div class="policy-block">
+        <h3>Changes to This Policy</h3>
+        <p>If we update this policy, the revised version will be posted at this URL with an updated date. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+      </div>
+
+      <div class="policy-block">
+        <h3>Contact</h3>
+        <p>Questions or concerns? Contact us at <a href="mailto:hello@kyzenz.com">hello@kyzenz.com</a>.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <span class="footer-copy">© 2026 Kyzenz · All rights reserved · <a class="footer-link" href="../">MoneyBoss Business</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+  </script>
+
+</body>
+</html>

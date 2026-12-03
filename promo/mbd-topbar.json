@@ -8,7 +8,7 @@
     {
       "lightImageUrl": "https://www.kyzenz.com/promo/mbd-icon-light.png",
       "darkImageUrl": "https://www.kyzenz.com/promo/mbd-icon-dark.png",
-      "tapUrl": "https://www.kyzenz.com/moneybossdrive/mbd.html"
+      "tapUrl": "https://www.kyzenz.com/moneybossdrive/"
     },
     {
       "lightImageUrl": "https://www.kyzenz.com/promo/kz-icon.png",
@@ -18,7 +18,7 @@
     {
       "lightImageUrl": "https://www.kyzenz.com/promo/mbh-icon-light.png",
       "darkImageUrl": "https://www.kyzenz.com/promo/mbh-icon-dark.png",
-      "tapUrl": "https://www.kyzenz.com/moneybosshome/mbh.html#app"
+      "tapUrl": "https://www.kyzenz.com/moneybosshome/#app"
     }
   ]
 }
