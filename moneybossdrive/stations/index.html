@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Charging Stations — MoneyBoss Drive | Kyzenz</title>
+  <meta name="description" content="Links to find EV charging stations near you." />
+
+  <meta property="og:title" content="Find Charging Stations — MoneyBoss Drive" />
+  <meta property="og:description" content="Links to find EV charging stations near you." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kyzenz.com/moneybossdrive/stations/" />
+  <link rel="canonical" href="https://kyzenz.com/moneybossdrive/stations/" />
+  <meta property="og:image" content="https://kyzenz.com/moneybossdrive/Images/mbd_icon.png" />
+
+  <link rel="icon" type="image/png" href="../../kz-icon.png" />
+  <link rel="apple-touch-icon" href="../../kz-icon.png" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRWL74TMQK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-DRWL74TMQK');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark:       #0a0a0a;
+      --surface:    #111111;
+      --border:     rgba(255,255,255,0.08);
+      --text:       #ffffff;
+      --text-muted: #94a3b8;
+      --text-subtle:#475569;
+      --teal:       #2dd4bf;
+      --font:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius:     14px;
+      --max-width:  640px;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--dark);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(13,148,136,0.22) 0%, transparent 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+
+    nav { padding: 14px 0; }
+    nav .container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-back { font-size: 14px; font-weight: 500; color: var(--text-subtle); }
+    .nav-back::before { content: '← '; }
+    .nav-back:hover { color: var(--text); }
+    .nav-title { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+
+    .page-header { padding: 52px 0 36px; }
+    .page-header h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+    .page-header p { font-size: 16px; color: var(--text-muted); }
+
+    .links { display: grid; gap: 12px; margin-bottom: 32px; }
+    .link {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color 0.2s;
+    }
+    .link:hover, .link:focus-visible { border-color: var(--teal); }
+    .link strong { display: block; font-size: 17px; color: var(--teal); }
+    .link strong::after { content: ' ↗'; }
+    .link span { font-size: 14px; color: var(--text-muted); }
+
+    .note { font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 80px; }
+
+    footer { border-top: 1px solid var(--border); padding: 24px 0; text-align: center; }
+    .footer-copy { font-size: 13px; color: var(--text-subtle); }
+    .footer-copy a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a class="nav-back" href="../">MoneyBoss Drive</a>
+      <span class="nav-title">Charging Stations</span>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Find Charging Stations</h1>
+      <p>Pick a map to look for EV chargers near you.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="links">
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=EV+charging+station" target="_blank" rel="noopener">
+        <strong>Google Maps</strong>
+        <span>Chargers around you, with directions.</span>
+      </a>
+      <a class="link" id="apple-maps" href="https://maps.apple.com/?q=EV+charging+station" target="_blank" rel="noopener" hidden>
+        <strong>Apple Maps</strong>
+        <span>Chargers around you, on iPhone and iPad.</span>
+      </a>
+      <a class="link" href="https://map.openchargemap.io/" target="_blank" rel="noopener">
+        <strong>Open Charge Map</strong>
+        <span>A community map that anyone can correct.</span>
+      </a>
+      <a class="link" href="https://www.plugshare.com/" target="_blank" rel="noopener">
+        <strong>PlugShare</strong>
+        <span>Reviews from other drivers. Search your area there.</span>
+      </a>
+    </div>
+
+    <p class="note">These are other companies' services. We don't check whether a charger is open or working, so confirm before you travel.</p>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span class="footer-copy">© 2026 Kyzenz · All rights reserved · <a href="../">MoneyBoss Drive</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Apple Maps is only useful on Apple devices.
+    if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+      document.getElementById('apple-maps').hidden = false;
+    }
+  </script>
+
+</body>
+</html>
